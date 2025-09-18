@@ -5,10 +5,15 @@ const app = express();
 const PORT = 3000;
 const rabbitmq = new RabbitMq();
 
-rabbitmq.createConnection();
+const startConsumer = async () => {
+  await rabbitmq.createConnection();
+  await rabbitmq.consumeData();
+};
 
-app.get("/get-msg", (req: Request, res: Request) => {
-  rabbitmq.consumeData();
+startConsumer();
+
+app.get("/get-msg", (req: Request, res: Response) => {
+  res.json({ message: "Consumer is running and listening for messages" });
 });
 
 app.listen(PORT, () => {
